@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Happy Birthday Kak Tyara</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(160deg,#0f2027,#203a43,#2c5364);
+font-family:'Poppins',sans-serif;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* Partikel background */
+
+.particle{
+position:fixed;
+width:3px;
+height:3px;
+background:white;
+opacity:0.7;
+border-radius:50%;
+animation:move 20s linear infinite;
+}
+
+@keyframes move{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+/* Judul */
+
+.title{
+margin-top:80px;
+font-size:55px;
+font-family:'Great Vibes',cursive;
+letter-spacing:2px;
+}
+
+/* Amplop */
+
+.envelope-wrapper{
+margin-top:90px;
+cursor:pointer;
+}
+
+.envelope{
+position:relative;
+width:300px;
+height:200px;
+background:#f7c7d6;
+margin:auto;
+border-radius:6px;
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+overflow:hidden;
+}
+
+/* flap */
+
+.flap{
+position:absolute;
+top:0;
+border-left:150px solid transparent;
+border-right:150px solid transparent;
+border-top:110px solid #f49bb2;
+transform-origin:top;
+transition:1s;
+}
+
+/* kartu */
+
+.card{
+position:absolute;
+width:260px;
+height:160px;
+background:white;
+top:20px;
+left:20px;
+border-radius:6px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#333;
+transition:1s;
+}
+
+/* animasi buka */
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.open .card{
+transform:translateY(-130px);
+}
+
+/* surat */
+
+.letter{
+display:none;
+max-width:720px;
+background:white;
+color:#333;
+margin:40px auto;
+padding:40px;
+border-radius:12px;
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* slideshow */
+
+.slideshow{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+
+.slide{
+width:240px;
+height:170px;
+object-fit:cover;
+border-radius:10px;
+box-shadow:0 10px 20px rgba(0,0,0,0.4);
+opacity:0.5;
+transition:0.6s;
+}
+
+.slide.active{
+opacity:1;
+transform:scale(1.07);
+}
+
+/* confetti */
+
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="title">Happy Birthday Kak Tyara</div>
+
+<div class="envelope-wrapper" onclick="openEnvelope()">
+
+<div class="envelope" id="env">
+
+<div class="flap"></div>
+
+<div class="card">Open Me</div>
+
+</div>
+
+</div>
+
+<!-- Audio -->
+
+<audio id="music">
+<source src="file:///D:/GAZA/Taylor%20Swift%20-%20Begin%20Again.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Surat -->
+
+<div class="letter" id="letter">
+
+<p id="text"></p>
+
+<div class="slideshow">
+
+<img class="slide active" src="file:///D:/GAZA/UGM-LOGO.jpg">
+
+<img class="slide" src="file:///D:/GAZA/fkg2.jpg">
+
+<img class="slide" src="file:///D:/GAZA/snbp.jpg">
+
+</div>
+
+</div>
+
+<script>
+
+/* background particles */
+
+for(let i=0;i<60;i++){
+
+let p=document.createElement("div")
+
+p.className="particle"
+
+p.style.left=Math.random()*100+"vw"
+
+p.style.animationDuration=(10+Math.random()*20)+"s"
+
+document.body.appendChild(p)
+
+}
+
+/* buka amplop */
+
+function openEnvelope(){
+
+document.getElementById("env").classList.add("open")
+
+setTimeout(()=>{
+
+document.getElementById("letter").style.display="block"
+
+typeText()
+
+},800)
+
+document.getElementById("music").play()
+
+confetti()
+
+}
+
+/* efek mengetik */
+
+let message=`Hai,
+
+Aku membuat halaman kecil ini sebagai sesuatu yang sederhana,
+tapi penuh harapan.
+
+Semoga setiap langkahmu selalu membawa kebahagiaan,
+dan setiap hari menemukan alasan baru untuk tersenyum.
+
+Terima kasih sudah menjadi bagian dari cerita yang indah.`
+
+let i=0
+
+function typeText(){
+
+if(i<message.length){
+
+document.getElementById("text").innerHTML+=message.charAt(i)
+
+i++
+
+setTimeout(typeText,40)
+
+}
+
+}
+
+/* slideshow */
+
+let slides=document.querySelectorAll(".slide")
+
+let index=0
+
+setInterval(()=>{
+
+slides[index].classList.remove("active")
+
+index=(index+1)%slides.length
+
+slides[index].classList.add("active")
+
+},3000)
+
+/* confetti */
+
+function confetti(){
+
+for(let i=0;i<120;i++){
+
+let c=document.createElement("div")
+
+c.className="confetti"
+
+c.style.left=Math.random()*100+"vw"
+
+c.style.background=`hsl(${Math.random()*360},70%,60%)`
+
+c.style.animationDuration=(Math.random()*3+2)+"s"
+
+document.body.appendChild(c)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
